@@ -101,12 +101,21 @@
         @media (max-width: 768px) {
             nav { padding: 14px 20px; }
             .logo { font-size: 1.6rem; }
-            .profile-wrap { flex-direction: column; align-items: center; }
-            .hero-section { padding: 40px 20px; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-section { padding: 32px 20px; }
+            .profile-wrap { flex-direction: column; align-items: center; gap: 28px; }
+            .info-col { width: 100%; padding-top: 0; }
+            .profile-photo, .profile-photo-placeholder { width: 200px; height: 250px; }
+            .profile-name { font-size: 1.9rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
             .fields-row { grid-template-columns: 1fr; }
-            .memories-section { padding: 40px 20px 60px; }
+            .memories-section { padding: 32px 20px 60px; }
             .divider { margin: 0 20px; }
+            .modal-box { padding: 24px 20px; }
+            .f-grid { grid-template-columns: 1fr; gap: 0; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .profile-photo, .profile-photo-placeholder { width: 160px; height: 200px; }
         }
     </style>
 </head>

@@ -18,6 +18,13 @@
         nav ul a:hover { color: #e07aaa; }
         .nav-btn { background: #fbcfe8; color: #be185d !important; padding: 8px 22px; border-radius: 20px; font-weight: 600 !important; }
         .container { max-width: 780px; margin: 60px auto; padding: 0 24px 80px; }
+        @media (max-width: 768px) {
+            nav { padding: 14px 20px; }
+            .logo { font-size: 1.4rem; }
+            .container { margin: 32px auto; padding: 0 16px 60px; }
+            .post-title { font-size: 1.5rem; }
+            .admin-bar { flex-wrap: wrap; gap: 8px; }
+        }
         .post-tag { display: inline-block; background: #fdf2f8; color: #e07aaa; padding: 5px 14px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; margin-bottom: 16px; }
         .post-title { font-size: 2rem; font-weight: 700; color: #4a3f6b; line-height: 1.3; margin-bottom: 10px; }
         .post-meta { font-size: 0.82rem; color: #c4b5d4; margin-bottom: 28px; }

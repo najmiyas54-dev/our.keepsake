@@ -24,8 +24,15 @@
         nav ul a:hover { color: #e07aaa; }
         .nav-btn { background: #fbcfe8; color: #be185d !important; padding: 9px 24px; border-radius: 20px; font-weight: 600 !important; font-size: 0.9rem; }
         .nav-btn:hover { background: #f9a8d4 !important; color: #fff !important; }
-        .show-mobile { display: none; }
-        @media (max-width: 768px) { .show-mobile { display: list-item; } }
+        .hide-mobile { display: list-item; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: #e07aaa; border-radius: 2px; transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(253,242,248,0.98); z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a, .mobile-menu button { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: #4a3f6b; text-decoration: none; background: none; border: none; cursor: pointer; }
+        .mobile-menu .close-btn { position: absolute; top: 24px; right: 24px; font-size: 1.8rem; color: #e07aaa; background: none; border: none; cursor: pointer; line-height: 1; }
+        .mobile-menu .nav-btn-mobile { background: #fbcfe8; color: #be185d; padding: 10px 28px; border-radius: 20px; font-size: 1rem; }
+        @media (max-width: 768px) { .hide-mobile { display: none; } .hamburger { display: flex; } nav ul { display: none; } }
 
         .hero { display: flex; align-items: center; justify-content: space-between; padding: 80px 48px; background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%); min-height: 88vh; }
         .hero-text { max-width: 520px; }
@@ -93,13 +100,11 @@
         @media (max-width: 768px) {
             nav { padding: 14px 20px; }
             .logo { font-size: 1.5rem; }
-            nav ul { gap: 10px; }
-            nav ul li.hide-mobile { display: none; }
             .hero { flex-direction: column; text-align: center; padding: 40px 20px; min-height: unset; gap: 28px; }
             .hero-text { max-width: 100%; }
             .hero-text h1 { font-size: 2rem; }
             .hero-text p { font-size: 0.95rem; }
-            .hero-image-wrap { width: 260px; height: 320px; }
+            .hero-image-wrap { width: 240px; height: 300px; }
             .hero-buttons { justify-content: center; flex-wrap: wrap; gap: 10px; }
             .btn-primary, .btn-secondary { padding: 11px 22px; font-size: 0.88rem; }
             .stats { padding: 24px 20px; gap: 16px; }
@@ -107,17 +112,17 @@
             .section { padding: 40px 20px; }
             .section-header h2 { font-size: 1.5rem; }
             .posts-grid { grid-template-columns: 1fr; gap: 20px; }
-            .post-thumb-img { height: 280px; }
+            .post-thumb-img { height: 260px; }
             .newsletter { padding: 48px 20px; }
             .newsletter h2 { font-size: 1.5rem; }
             footer { padding: 24px 20px; flex-direction: column; text-align: center; gap: 12px; }
             .footer-links { justify-content: center; }
             .category-card { padding: 32px 20px; min-height: unset; }
+            #add-card-form .edit-input-grid { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 480px) {
-            .hero-text h1 { font-size: 1.6rem; }
-            .hero-image-wrap { width: 200px; height: 260px; }
-            nav ul { gap: 8px; }
+            .hero-text h1 { font-size: 1.5rem; }
+            .hero-image-wrap { width: 180px; height: 230px; }
         }
     </style>
 </head>
@@ -127,9 +132,7 @@
         <div class="logo">Ours<span>.Keepsake</span></div>
         <ul>
             <li><a href="#">Home</a></li>
-            <li class="show-mobile"><a href="#lore">About</a></li>
-            <li class="show-mobile"><a href="#record">Records</a></li>
-            <li class="show-mobile"><a href="/pesan">Message</a></li>
+
             @auth
                 <li class="hide-mobile" style="color:#9b8bb0;font-size:0.9rem;font-weight:500;">Hi, {{ auth()->user()->name }} &#128075;</li>
                 <li>
@@ -148,7 +151,28 @@
                 <li><a href="/login" class="nav-btn">Masuk</a></li>
             @endauth
         </ul>
+        <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" onclick="closeMobileMenu()">&#10005;</button>
+        <a href="#" onclick="closeMobileMenu()">Home</a>
+        <a href="#lore" onclick="closeMobileMenu()">About</a>
+        <a href="#record" onclick="closeMobileMenu()">Records</a>
+        <a href="/pesan" onclick="closeMobileMenu()">Message</a>
+        @auth
+            <span style="color:#9b8bb0;font-size:1rem;font-weight:500;">Hi, {{ auth()->user()->name }} &#128075;</span>
+            <a href="/inbox" onclick="closeMobileMenu()" style="color:#e07aaa;">&#128140; Inbox</a>
+            <form action="/logout" method="POST">
+                @csrf
+                <button type="submit" class="nav-btn-mobile">Keluar</button>
+            </form>
+        @else
+            <a href="/login" class="nav-btn-mobile">Masuk</a>
+        @endauth
+    </div>
 
     <section class="hero">
         <div class="hero-text">
@@ -299,7 +323,7 @@
         <div id="add-card-form" style="display:none;background:#fff;border-radius:16px;padding:24px;margin-bottom:32px;box-shadow:0 4px 15px rgba(147,197,253,0.15);">
             <form action="/cards" method="POST">
                 @csrf
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+                <div class="edit-input-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
                     <input type="text" name="icon" placeholder="Icon (emoji)" required class="edit-input" style="margin-bottom:0;">
                     <input type="text" name="title" placeholder="Judul" required class="edit-input" style="margin-bottom:0;">
                     <input type="text" name="subtitle" placeholder="Subtitle" required class="edit-input" style="margin-bottom:0;">
@@ -373,7 +397,7 @@
                     entry.target.style.transitionDelay = '0s';
                 }
             });
-        }, { threshold: 0.05 });
+        }, { threshold: 0.01, rootMargin: '0px 0px -50px 0px' });
         document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
         function toggleEl(id) {
@@ -388,6 +412,14 @@
         }
         function closeEditStat() {
             document.getElementById('modal-edit-stat').style.display = 'none';
+        }
+        function openMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.body.style.overflow = '';
         }
 
         // Notif badge polling
