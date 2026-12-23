@@ -30,13 +30,15 @@ class InboxController extends Controller
             ->oldest()
             ->get();
 
+        $pinnedDms = $dms->where('is_pinned', true)->values();
+
         $motivasiKirim  = Motivasi::where('from_user_id', $me->id)->where('to_user_id', $partner->id)->latest()->get();
         $motivasiTerima = Motivasi::where('from_user_id', $partner->id)->where('to_user_id', $me->id)->latest()->get();
 
         // Tandai semua notif sebagai sudah dibaca
         InboxNotification::where('user_id', $me->id)->where('is_read', false)->update(['is_read' => true]);
 
-        return view('inbox', compact('dms', 'motivasiKirim', 'motivasiTerima', 'partner'));
+        return view('inbox', compact('dms', 'pinnedDms', 'motivasiKirim', 'motivasiTerima', 'partner'));
     }
 
     public function sendDm(Request $request)
@@ -113,5 +115,17 @@ class InboxController extends Controller
     {
         $count = InboxNotification::where('user_id', auth()->id())->where('is_read', false)->count();
         return response()->json(['count' => $count]);
+    }
+
+    public function pinDm(DirectMessage $dm)
+    {
+        if (!$dm->is_pinned) {
+            $pinCount = DirectMessage::where('is_pinned', true)->count();
+            if ($pinCount >= 3) {
+                return back()->with('error', 'Maksimal 3 pesan yang bisa disematkan!');
+            }
+        }
+        $dm->update(['is_pinned' => !$dm->is_pinned]);
+        return back()->with('success', $dm->is_pinned ? 'Pesan disematkan! 📌' : 'Sematan dilepas.');
     }
 }

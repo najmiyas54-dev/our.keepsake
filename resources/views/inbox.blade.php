@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inbox — Chessy Blog</title>
+    <title>Inbox — Our Keepsake</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -56,6 +56,14 @@
 
         .btn-reply-dm { background: none; border: none; font-size: 0.7rem; color: #93c5fd; cursor: pointer; font-family: 'Poppins', sans-serif; padding: 0; }
         .btn-del-dm { background: none; border: none; font-size: 0.7rem; color: #f9a8d4; cursor: pointer; font-family: 'Poppins', sans-serif; padding: 0; }
+        .btn-pin-dm { background: none; border: none; font-size: 0.7rem; color: #f59e0b; cursor: pointer; font-family: 'Poppins', sans-serif; padding: 0; }
+        .pinned-dm-wrap { position: sticky; top: 0; z-index: 10; background: inherit; padding: 10px 16px 0; margin: 0 0 4px; }
+        .pinned-dm-banner { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px 14px; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 10px; }
+        .pinned-dm-banner-label { font-size: 0.65rem; font-weight: 700; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+        .pinned-dm-banner-body { font-size: 0.83rem; color: #4a3f6b; line-height: 1.5; }
+        body.dark .pinned-dm-wrap { background: #2d2640; }
+        body.dark .pinned-dm-banner { background: linear-gradient(135deg, #2d2a1a, #332d10); border-color: #78350f; }
+        body.dark .pinned-dm-banner-body { color: #f0e6ff; }
 
         .reply-preview-bar { background: #fdf2f8; border-left: 3px solid #e07aaa; padding: 8px 14px; margin: 0 24px 0; border-radius: 0 10px 10px 0; font-size: 0.78rem; color: #9b8bb0; display: none; align-items: center; justify-content: space-between; }
         .reply-preview-bar.show { display: flex; }
@@ -103,6 +111,26 @@
         .toast.show { opacity: 1; transform: translateY(0); }
 
         footer { background: #4a3f6b; color: #c4b5d4; padding: 30px 48px; text-align: center; font-size: 0.83rem; }
+        /* Dark Mode */
+        body.dark { background: #1a1625; color: #f0e6ff; }
+        body.dark nav { background: linear-gradient(135deg, #2d2640 0%, #1e2a3a 100%); }
+        body.dark .chat-wrap { background: #2d2640; border-color: #3d3456; }
+        body.dark .chat-header { border-color: #3d3456; }
+        body.dark .chat-partner-name { color: #f0e6ff; }
+        body.dark .bubble.them { background: #3d3456; color: #f0e6ff; }
+        body.dark .chat-input { border-color: #3d3456; }
+        body.dark .chat-input textarea { background: #2d2640; border-color: #3d3456; color: #f0e6ff; }
+        body.dark .reply-preview-bar { background: #2d2640; }
+        body.dark .tabs { background: #2d2640; }
+        body.dark .tab-btn { color: #c4b5d4; }
+        body.dark .moti-form { background: #2d2640; border-color: #3d3456; }
+        body.dark .moti-form textarea { background: #1a1625; border-color: #3d3456; color: #f0e6ff; }
+        body.dark .moti-card { background: #2d2640; border-color: #3d3456; }
+        body.dark .moti-body { color: #f0e6ff; }
+        body.dark .emoji-picker { background: #2d2640; border-color: #3d3456; }
+        body.dark footer { background: #0f0d1a; }
+        .dark-toggle { background: none; border: 1.5px solid #fbcfe8; border-radius: 20px; padding: 7px 14px; font-size: 0.85rem; cursor: pointer; color: #e07aaa; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        body.dark .dark-toggle { border-color: #4a3f6b; color: #c4b5d4; }
 
         @media (max-width: 768px) {
             nav { padding: 14px 20px; }
@@ -125,17 +153,27 @@
 <body>
 
 <nav>
-    <a href="/" class="logo">Chessy<span>.blog</span></a>
-    <a href="/" class="back-btn">&#8592; Back</a>
+    <a href="/" class="logo">our<span>.keepsake</span></a>
+    <div style="display:flex;gap:10px;align-items:center;">
+        <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙</button>
+        @if(auth()->user()->isAdmin())
+        <a href="/admin" style="text-decoration:none;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:20px;padding:8px 16px;font-size:0.85rem;font-weight:600;color:#e07aaa;">⚙️ Admin</a>
+        @endif
+        <a href="/profile" style="text-decoration:none;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:20px;padding:8px 16px;font-size:0.85rem;font-weight:600;color:#e07aaa;">👤 Profil</a>
+        <a href="/" class="back-btn">&#8592; Back</a>
+    </div>
 </nav>
 
 @if(session('success'))
 <div class="toast" id="toast">{{ session('success') }}</div>
 @endif
+@if(session('error'))
+<div class="toast" id="toast" style="background:#e07aaa;">{{ session('error') }}</div>
+@endif
 
 <div class="hero">
     <h1>💌 Our Inbox</h1>
-    <p>Just between us — chat & motivasi dari {{ auth()->user()->name }} ke {{ $partner->name }}</p>
+    <p>Just between us — chat & motivasi dari {{ auth()->user()->display_name ?: auth()->user()->name }} ke {{ $partner->display_name ?: $partner->name }}</p>
 </div>
 
 <div class="container">
@@ -149,12 +187,34 @@
     <div id="tab-dm" class="tab-panel active">
         <div class="chat-wrap">
             <div class="chat-header">
-                <div class="chat-avatar">{{ strtoupper(substr($partner->name, 0, 1)) }}</div>
+                @if($partner->avatar)
+                    <img src="{{ Storage::url($partner->avatar) }}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fbcfe8;flex-shrink:0;">
+                @else
+                    <div class="chat-avatar">{{ strtoupper(substr($partner->name, 0, 1)) }}</div>
+                @endif
                 <div>
-                    <div class="chat-partner-name">{{ $partner->name }}</div>
+                    <div class="chat-partner-name">{{ $partner->display_name ?: $partner->name }}</div>
                     <div class="chat-partner-sub">Chat langsung 💬</div>
                 </div>
             </div>
+
+            @if($pinnedDms->count())
+            <div class="pinned-dm-wrap">
+                @foreach($pinnedDms as $p)
+                <div class="pinned-dm-banner">
+                    <span style="font-size:1rem;flex-shrink:0;">📌</span>
+                    <div style="flex:1;min-width:0;">
+                        <div class="pinned-dm-banner-label">Disematkan &middot; {{ $p->from->display_name ?: $p->from->name }}</div>
+                        <div class="pinned-dm-banner-body" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $p->body }}</div>
+                    </div>
+                    <form action="/inbox/dm/{{ $p->id }}/pin" method="POST" style="flex-shrink:0;">
+                        @csrf @method('PATCH')
+                        <button type="submit" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:#d97706;font-family:'Poppins',sans-serif;">✕</button>
+                    </form>
+                </div>
+                @endforeach
+            </div>
+            @endif
 
             <div class="chat-body" id="chat-body">
                 @forelse($dms as $dm)
@@ -171,6 +231,10 @@
                     <div class="bubble-meta">
                         <span>{{ $dm->created_at->format('H:i') }}</span>
                         <button class="btn-reply-dm" onclick="setReply({{ $dm->id }}, '{{ addslashes(Str::limit($dm->body, 50)) }}', '{{ addslashes($dm->from->name) }}')">↩ Balas</button>
+                        <form action="/inbox/dm/{{ $dm->id }}/pin" method="POST" style="display:inline;">
+                            @csrf @method('PATCH')
+                            <button type="submit" class="btn-pin-dm">{{ $dm->is_pinned ? '📌' : '📄' }}</button>
+                        </form>
                         @if($isMe)
                         <form action="/inbox/dm/{{ $dm->id }}" method="POST" style="display:inline;">
                             @csrf @method('DELETE')
@@ -222,7 +286,7 @@
         <div class="moti-layout">
             {{-- Kirim --}}
             <div>
-                <div class="moti-col-title">✍️ Kirim ke {{ $partner->name }}</div>
+                <div class="moti-col-title">✍️ Kirim ke {{ $partner->display_name ?: $partner->name }}</div>
                 <div class="moti-form">
                     <form action="/inbox/motivasi" method="POST">
                         @csrf
@@ -252,7 +316,7 @@
 
             {{-- Terima --}}
             <div>
-                <div class="moti-col-title">💛 Dari {{ $partner->name }} buat kamu</div>
+                <div class="moti-col-title">💛 Dari {{ $partner->display_name ?: $partner->name }} buat kamu</div>
                 @forelse($motivasiTerima as $m)
                 <div class="moti-card received">
                     <div style="font-size:1.3rem;margin-bottom:6px;">🌟</div>
@@ -282,12 +346,19 @@
 
 </div>
 
-<footer>© 2026 Chessy Blog. LOVE Y'ALL.</footer>
+<footer style="background:#2d2640;color:#a89fc0;padding:30px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:0.85rem;"><div style="font-family:'Playfair Display',serif;font-style:italic;color:#f9a8d4;font-size:1.3rem;">our<span style="color:#93c5fd;">.keepsake</span></div><div style="display:flex;gap:24px;"><a href="https://www.instagram.com/adventuraven" style="color:#a89fc0;text-decoration:none;">@adventuraven</a><a href="https://www.instagram.com/chezzyv._" style="color:#a89fc0;text-decoration:none;">@chezzyv._</a></div><p>&copy; 2026 Our Keepsake. LOVE Y'ALL.</p></footer>
 
 <script>
     // Scroll chat ke bawah
     var chatBody = document.getElementById('chat-body');
     if (chatBody) chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Preserve scroll
+    var savedScroll = sessionStorage.getItem('inbox_scroll');
+    if (savedScroll) { window.scrollTo(0, parseInt(savedScroll)); sessionStorage.removeItem('inbox_scroll'); }
+    document.querySelectorAll('form').forEach(function(f) {
+        f.addEventListener('submit', function() { sessionStorage.setItem('inbox_scroll', window.scrollY); });
+    });
 
     function switchTab(tab, btn) {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -334,6 +405,16 @@
     if (toast) {
         setTimeout(() => toast.classList.add('show'), 100);
         setTimeout(() => toast.classList.remove('show'), 3100);
+    }
+
+    function toggleDark() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('dark', document.body.classList.contains('dark') ? '1' : '0');
+        document.getElementById('dark-btn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+    if (localStorage.getItem('dark') === '1') {
+        document.body.classList.add('dark');
+        document.getElementById('dark-btn').textContent = '☀️';
     }
 </script>
 

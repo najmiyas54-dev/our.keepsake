@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — Chessy Blog</title>
+    <title>Login — Our Keepsake</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -71,7 +71,7 @@
 </head>
 <body>
     <div class="card">
-        <div class="logo">Chessy<span>.blog</span></div>
+        <div class="logo">our<span>.keepsake</span></div>
         <p class="subtitle">Login to your account 🌸</p>
 
         @if(session('error'))
@@ -86,12 +86,22 @@
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" name="password" placeholder="••••••••" required>
+                <div style="position:relative;">
+                    <input type="password" name="password" id="login-pass" placeholder="••••••••" required style="padding-right:44px;">
+                    <button type="button" onclick="togglePass('login-pass', this)" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:#c4b5d4;">👁️</button>
+                </div>
             </div>
             <button type="submit" class="btn">Masuk →</button>
         </form>
 
         <a href="/" class="back">← Kembali ke beranda</a>
     </div>
+    <script>
+        function togglePass(id, btn) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+            btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+        }
+    </script>
 </body>
 </html>

@@ -6,6 +6,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\InboxController;
 
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminController;
+
 Route::get('/', function () {
     $posts = \App\Models\Post::orderBy('order')->get();
     $cards = \App\Models\Card::orderBy('order')->get();
@@ -28,6 +31,14 @@ Route::get('/posts/{post}', [ContentController::class, 'showPost'])->name('posts
 Route::get('/cards/{card}', [ContentController::class, 'showCard'])->name('cards.show');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/credentials', [ProfileController::class, 'updateCredentials'])->name('profile.credentials');
+    Route::delete('/profile/avatar', [ProfileController::class, 'removeAvatar'])->name('profile.avatar.remove');
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+    Route::post('/admin/users/{user}/password', [AdminController::class, 'changePassword'])->name('admin.password');
+    Route::patch('/messages/{message}/pin', [MessageController::class, 'togglePin'])->name('messages.pin');
+    Route::patch('/inbox/dm/{dm}/pin', [InboxController::class, 'pinDm'])->name('inbox.dm.pin');
     Route::get('/inbox', [InboxController::class, 'index'])->name('inbox');
     Route::post('/inbox/dm', [InboxController::class, 'sendDm'])->name('inbox.dm.send');
     Route::delete('/inbox/dm/{dm}', [InboxController::class, 'deleteDm'])->name('inbox.dm.delete');

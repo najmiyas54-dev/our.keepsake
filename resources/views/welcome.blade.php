@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chessy Blog</title>
+    <title>Our Keepsake</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -124,6 +124,34 @@
             .hero-text h1 { font-size: 1.5rem; }
             .hero-image-wrap { width: 180px; height: 230px; }
         }
+
+        /* Dark Mode */
+        body.dark { background-color: #1a1625; color: #f0e6ff; }
+        body.dark nav { background: linear-gradient(135deg, #2d2640 0%, #1e2a3a 100%); }
+        body.dark nav ul a { color: #c4b5d4; }
+        body.dark .stats { background: #2d2640; }
+        body.dark .stat-item p { color: #c4b5d4; }
+        body.dark .section { background: #1a1625; }
+        body.dark .categories { background: #1e1b2e; }
+        body.dark .post-card { background: #2d2640; }
+        body.dark .post-body { background: #2d2640; }
+        body.dark .post-body h3 { color: #f0e6ff; }
+        body.dark .post-body p { color: #c4b5d4; }
+        body.dark .post-tag { background: #3d3456; color: #f9a8d4; }
+        body.dark .category-card { background: #2d2640; }
+        body.dark .category-card h4 { color: #f0e6ff; }
+        body.dark .category-card p { color: #c4b5d4; }
+        body.dark .section-header h2 { color: #f0e6ff; }
+        body.dark .section-header p { color: #c4b5d4; }
+        body.dark footer { background: #0f0d1a; }
+        body.dark .hero { background: linear-gradient(135deg, #1a1625 0%, #1e2a3a 100%); }
+        body.dark .hero-text h1 { color: #f0e6ff; }
+        body.dark .hero-text p { color: #c4b5d4; }
+        body.dark .btn-secondary { background: #2d2640; color: #93c5fd; border-color: #3d4f6b; }
+        body.dark .mobile-menu { background: rgba(26,22,37,0.98); }
+        body.dark .mobile-menu a { color: #f0e6ff; }
+        .dark-toggle { background: none; border: 1.5px solid #fbcfe8; border-radius: 20px; padding: 7px 14px; font-size: 0.85rem; cursor: pointer; color: #e07aaa; font-family: 'Poppins', sans-serif; font-weight: 600; transition: all 0.2s; }
+        body.dark .dark-toggle { border-color: #4a3f6b; color: #c4b5d4; }
     </style>
 </head>
 <body>
@@ -151,6 +179,7 @@
                 <li><a href="/login" class="nav-btn">Masuk</a></li>
             @endauth
         </ul>
+        <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙</button>
         <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
             <span></span><span></span><span></span>
         </button>
@@ -359,12 +388,12 @@
     </section>
 
     <footer>
-        <div class="logo">Chessy<span>.blog</span></div>
+        <div class="logo">our<span>.keepsake</span></div>
         <div class="footer-links">
             <a href="https://www.instagram.com/adventuraven">@adventuraven</a>
             <a href="https://www.instagram.com/chezzyv._">@chezzyv._</a>
         </div>
-        <p>&#169; 2026 Chessy Blog LOVE Y'ALL.</p>
+        <p>&#169; 2026 Our Keepsake. LOVE Y'ALL.</p>
     </footer>
 
     <script>
@@ -422,6 +451,17 @@
             document.body.style.overflow = '';
         }
 
+        // Dark mode
+        function toggleDark() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('dark', document.body.classList.contains('dark') ? '1' : '0');
+            document.getElementById('dark-btn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        if (localStorage.getItem('dark') === '1') {
+            document.body.classList.add('dark');
+            document.getElementById('dark-btn').textContent = '☀️';
+        }
+
         // Notif badge polling
         function fetchNotif() {
             fetch('/inbox/unread').then(r => r.json()).then(data => {
@@ -439,5 +479,8 @@
         setInterval(fetchNotif, 15000);
     </script>
 
+@auth
+@include('partials.notif')
+@endauth
 </body>
 </html>

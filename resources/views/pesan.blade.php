@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Message Box — Chessy Blog</title>
+    <title>Message Box � Our Keepsake</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,7 +40,10 @@
         .msg-time { font-size: 0.72rem; color: #d4b8cc; }
         .msg-content { font-size: 0.9rem; color: #4a3f6b; line-height: 1.7; }
 
-        .reply-bubble { margin-top: 14px; background: linear-gradient(135deg, #eff6ff, #fdf2f8); border-radius: 14px; padding: 12px 16px; border-left: 3px solid #93c5fd; }
+        .reply-bubble { margin-top: 14px; background: linear-gradient(135deg, #eff6ff, #fdf2f8); border-radius: 14px; padding: 12px 16px; border-left: 3px solid #93c5fd; display: flex; gap: 10px; align-items: flex-start; }
+        .reply-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #93c5fd; }
+        .reply-avatar-placeholder { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #e07aaa, #93c5fd); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .reply-bubble-content { flex: 1; }
         .reply-label { font-size: 0.68rem; font-weight: 700; color: #93c5fd; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
         .reply-text { font-size: 0.85rem; color: #4a3f6b; line-height: 1.6; }
 
@@ -78,6 +81,15 @@
         .btn-choice-reply { background: #eff6ff; color: #3b82f6; padding: 11px; border-radius: 14px; border: none; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; }
         .btn-choice-reply:hover { background: #bfdbfe; }
         .btn-cancel-modal { background: none; border: none; font-family: 'Poppins', sans-serif; font-size: 0.82rem; color: #c4b5d4; cursor: pointer; margin-top: 4px; }
+        .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; padding: 6px 14px; border-radius: 10px; border: none; font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+        .btn-ig:hover { opacity: 0.85; }
+        .btn-pin-act { background: #fffbeb; color: #f59e0b; padding: 6px 14px; border-radius: 10px; border: none; font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .btn-pin-act:hover { background: #fde68a; }
+        .btn-pin-act.pinned { background: #fde68a; color: #d97706; }
+        .pinned-card { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fde68a; border-radius: 20px; padding: 22px 26px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(245,158,11,0.15); }
+        .pinned-label { font-size: 0.72rem; font-weight: 700; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        body.dark .pinned-card { background: linear-gradient(135deg, #2d2a1a, #2d2a1a); border-color: #78350f; }
+        body.dark .btn-pin-act { background: #2d2a1a; }
 
         .empty { text-align: center; color: #d4b8cc; font-size: 0.88rem; padding: 40px 0; font-style: italic; }
 
@@ -96,19 +108,41 @@
             .msg-card { padding: 16px 18px; }
             footer { padding: 24px 20px; }
         }
+        /* Dark Mode */
+        body.dark { background: #1a1625; color: #f0e6ff; }
+        body.dark nav { background: linear-gradient(135deg, #2d2640 0%, #1e2a3a 100%); }
+        body.dark .form-card { background: #2d2640; border-color: #3d3456; }
+        body.dark .form-card h2 { color: #f0e6ff; }
+        body.dark .f-input { background: #1a1625; border-color: #3d3456; color: #f0e6ff; }
+        body.dark .f-input:focus { background: #2d2640; }
+        body.dark .msg-card { background: #2d2640; border-color: #3d3456; }
+        body.dark .msg-content { color: #f0e6ff; }
+        body.dark .msg-time { color: #6b5f8a; }
+        body.dark .reply-bubble { background: linear-gradient(135deg, #1e2a3a, #2d2640); }
+        body.dark .reply-text { color: #f0e6ff; }
+        body.dark .reply-form { background: #1a1625; }
+        body.dark .reply-form textarea { background: #2d2640; border-color: #3d3456; color: #f0e6ff; }
+        body.dark .edit-form { background: #1e1b2e; }
+        body.dark .edit-form textarea { background: #2d2640; border-color: #4a3f6b; color: #f0e6ff; }
+        body.dark .section-title { color: #f0e6ff; }
+        body.dark .modal-box { background: #2d2640; }
+        body.dark .modal-title { color: #f0e6ff; }
+        body.dark footer { background: #0f0d1a; }
+        .dark-toggle { background: none; border: 1.5px solid #fbcfe8; border-radius: 20px; padding: 7px 14px; font-size: 0.85rem; cursor: pointer; color: #e07aaa; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        body.dark .dark-toggle { border-color: #4a3f6b; color: #c4b5d4; }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="/" class="logo">Chessy<span>.blog</span></a>
-    <a href="/" class="back-btn">&#8592; Back</a>
-    @auth
-    <a href="/inbox" style="text-decoration:none;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:20px;padding:8px 16px;font-size:0.85rem;font-weight:600;color:#e07aaa;display:inline-flex;align-items:center;gap:6px;">
-        &#128140; Inbox
-        <span id="notif-badge" style="display:none;background:#e07aaa;color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.65rem;font-weight:700;align-items:center;justify-content:center;">0</span>
-    </a>
-    @endauth
+    <a href="/" class="logo">our<span>.keepsake</span></a>
+    <div style="display:flex;gap:8px;align-items:center;">
+        <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙</button>
+        @auth
+        <a href="/inbox" style="text-decoration:none;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:20px;padding:8px 16px;font-size:0.85rem;font-weight:600;color:#e07aaa;display:inline-flex;align-items:center;gap:6px;position:relative;">&#128140; Inbox <span class="notif-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#e07aaa;color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.65rem;font-weight:700;align-items:center;justify-content:center;"></span></a>
+        @endauth
+        <a href="/" class="back-btn">&#8592; Back</a>
+    </div>
 </nav>
 
 @if(session('success'))
@@ -134,6 +168,58 @@
 
     <div class="section-title">Messages ({{ $messages->count() }}) 💬</div>
 
+    @php $pinned = $messages->firstWhere('is_pinned', true); @endphp
+    @if($pinned)
+    <div class="pinned-card">
+        <div class="pinned-label">📌 Pesan Disematkan</div>
+        <div class="msg-meta">
+            <span class="msg-sender">{{ $pinned->sender_name ?: 'Anonymous' }}</span>
+            <span class="msg-time">{{ $pinned->created_at->diffForHumans() }}</span>
+        </div>
+        <div class="msg-content">{{ $pinned->content }}</div>
+
+        @if($pinned->reply)
+        @php $replier = \App\Models\User::where('name', $pinned->reply_by)->first(); @endphp
+        <div class="reply-bubble" style="margin-top:12px;">
+            @if($replier && $replier->avatar)
+                <img src="{{ Storage::url($replier->avatar) }}" class="reply-avatar">
+            @else
+                <div class="reply-avatar-placeholder">{{ strtoupper(substr($pinned->reply_by ?? 'R', 0, 1)) }}</div>
+            @endif
+            <div class="reply-bubble-content">
+                <div class="reply-label">{{ $replier ? ($replier->display_name ?: $replier->name) : ($pinned->reply_by ?? 'Reply') }}</div>
+                <div class="reply-text">{{ $pinned->reply }}</div>
+                @auth
+                @if(auth()->id() === $pinned->reply_user_id)
+                <button onclick="toggleEl('reply-form-pinned-{{ $pinned->id }}')" style="margin-top:8px;" class="btn-edit-act">✏️ Edit Balasan</button>
+                @endif
+                @endauth
+            </div>
+        </div>
+        @endif
+
+        @auth
+        <div class="msg-actions" style="margin-top:14px;">
+            <button onclick="toggleEl('reply-form-pinned-{{ $pinned->id }}')" class="btn-reply-act">💬 Balas</button>
+            <form action="/messages/{{ $pinned->id }}/pin" method="POST" style="display:inline;">
+                @csrf @method('PATCH')
+                <button type="submit" class="btn-pin-act pinned">📌 Lepas Sematan</button>
+            </form>
+        </div>
+        <div id="reply-form-pinned-{{ $pinned->id }}" style="display:none;">
+            <div class="reply-form">
+                <form action="/messages/{{ $pinned->id }}/reply" method="POST">
+                    @csrf @method('PATCH')
+                    <textarea name="reply" rows="3" placeholder="Tulis balasan..." required>{{ $pinned->reply }}</textarea>
+                    <button type="submit" class="btn-send-reply">Kirim Balasan</button>
+                    <button type="button" onclick="toggleEl('reply-form-pinned-{{ $pinned->id }}')" class="btn-cancel-reply">Batal</button>
+                </form>
+            </div>
+        </div>
+        @endauth
+    </div>
+    @endif
+
     @forelse($messages as $msg)
     <div class="msg-card">
         <div class="msg-meta">
@@ -143,23 +229,39 @@
         <div class="msg-content">{{ $msg->content }}</div>
 
         @if($msg->reply)
+        @php $replier = \App\Models\User::where('name', $msg->reply_by)->first(); @endphp
         <div class="reply-bubble">
-            <div class="reply-label">{{ $msg->reply_by ?? 'Reply' }}</div>
-            <div class="reply-text">{{ $msg->reply }}</div>
-            @auth
-            @if(auth()->user()->name === $msg->reply_by)
-            <button onclick="toggleEl('reply-form-{{ $msg->id }}')" style="margin-top:8px;" class="btn-edit-act" style="font-size:0.7rem;">✏️ Edit Balasan</button>
+            @if($replier && $replier->avatar)
+                <img src="{{ Storage::url($replier->avatar) }}" class="reply-avatar">
+            @else
+                <div class="reply-avatar-placeholder">{{ strtoupper(substr($msg->reply_by ?? 'R', 0, 1)) }}</div>
             @endif
-            @endauth
+            <div class="reply-bubble-content">
+                <div class="reply-label">{{ $replier ? ($replier->display_name ?: $replier->name) : ($msg->reply_by ?? 'Reply') }}</div>
+                <div class="reply-text">{{ $msg->reply }}</div>
+                @auth
+                @if(auth()->id() === $msg->reply_user_id)
+                <button onclick="toggleEl('reply-form-{{ $msg->id }}')" style="margin-top:8px;" class="btn-edit-act" style="font-size:0.7rem;">✏️ Edit Balasan</button>
+                @endif
+                @endauth
+            </div>
         </div>
         @endif
 
         @auth
         <div class="msg-actions">
-            @if(auth()->user()->name === $msg->sender_name)
+            @if(auth()->id() === $msg->user_id)
                 <button onclick="toggleEl('edit-form-{{ $msg->id }}')" class="btn-edit-act">✏️ Edit</button>
             @endif
             <button onclick="toggleEl('reply-form-{{ $msg->id }}')" class="btn-reply-act">💬 Balas</button>
+            <button type="button" class="btn-ig" onclick="downloadStory(this)"
+                data-sender="{{ $msg->sender_name ?: 'Anonymous' }}"
+                data-content="{{ $msg->content }}"
+                data-reply="{{ $msg->reply }}">📸 Story</button>
+            <form action="/messages/{{ $msg->id }}/pin" method="POST" style="display:inline;">
+                @csrf @method('PATCH')
+                <button type="submit" class="btn-pin-act {{ $msg->is_pinned ? 'pinned' : '' }}">{{ $msg->is_pinned ? '📌 Disematkan' : '📌 Sematkan' }}</button>
+            </form>
             @if($msg->reply)
                 <button onclick="openDeleteModal({{ $msg->id }})" class="btn-del-act">🗑 Hapus</button>
             @else
@@ -225,7 +327,26 @@
     </div>
 </div>
 
-<footer>© 2026 Chessy Blog. LOVE Y'ALL.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<div id="story-template" style="position:fixed;top:-9999px;left:-9999px;width:1080px;height:1920px;background:linear-gradient(160deg,#fdf6ff 0%,#fce7f3 40%,#e0f2fe 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 80px;font-family:'Poppins',sans-serif;">
+    <!-- bubble card -->
+    <div style="background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);border-radius:56px;padding:80px 90px;width:100%;box-shadow:0 24px 80px rgba(224,122,170,0.18);border:2px solid rgba(255,255,255,0.9);">
+        <div style="font-size:56px;margin-bottom:36px;text-align:center;">💌</div>
+        <div id="s-sender" style="font-size:34px;color:#c4b5d4;margin-bottom:28px;text-align:center;letter-spacing:1px;"></div>
+        <div id="s-msg" style="font-size:54px;color:#4a3f6b;text-align:center;line-height:1.65;font-weight:600;"></div>
+    </div>
+    <!-- reply bubble -->
+    <div id="s-reply" style="display:none;margin-top:48px;background:rgba(255,255,255,0.65);backdrop-filter:blur(8px);border-radius:40px;padding:48px 72px;width:100%;border:2px solid rgba(147,197,253,0.4);">
+        <div style="font-size:28px;color:#93c5fd;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">reply</div>
+        <div id="s-reply-text" style="font-size:44px;color:#4a3f6b;line-height:1.6;"></div>
+    </div>
+    <!-- branding -->
+    <div style="position:absolute;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div style="font-size:38px;color:#e07aaa;font-weight:700;letter-spacing:3px;">our.keepsake</div>
+        <div style="width:60px;height:3px;background:linear-gradient(90deg,#e07aaa,#93c5fd);border-radius:4px;"></div>
+    </div>
+</div>
+<footer style="background:#2d2640;color:#a89fc0;padding:30px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:0.85rem;"><div style="font-family:'Playfair Display',serif;font-style:italic;color:#f9a8d4;font-size:1.3rem;">our<span style="color:#93c5fd;">.keepsake</span></div><div style="display:flex;gap:24px;"><a href="https://www.instagram.com/adventuraven" style="color:#a89fc0;text-decoration:none;">@adventuraven</a><a href="https://www.instagram.com/chezzyv._" style="color:#a89fc0;text-decoration:none;">@chezzyv._</a></div><p>&copy; 2026 Our Keepsake. LOVE Y'ALL.</p></footer>
 
 <script>
     var currentMsgId = null;
@@ -268,7 +389,45 @@
     }
     fetchNotif();
     setInterval(fetchNotif, 15000);
+
+    function toggleDark() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('dark', document.body.classList.contains('dark') ? '1' : '0');
+        document.getElementById('dark-btn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+    if (localStorage.getItem('dark') === '1') {
+        document.body.classList.add('dark');
+        document.getElementById('dark-btn').textContent = '☀️';
+    }
+
+    // Preserve scroll
+    var savedScroll = sessionStorage.getItem('pesan_scroll');
+    if (savedScroll) { window.scrollTo(0, parseInt(savedScroll)); sessionStorage.removeItem('pesan_scroll'); }
+    document.querySelectorAll('form').forEach(function(f) {
+        f.addEventListener('submit', function() { sessionStorage.setItem('pesan_scroll', window.scrollY); });
+    });
+
+    function downloadStory(btn) {
+        const sender = btn.dataset.sender;
+        const content = btn.dataset.content;
+        const reply = btn.dataset.reply;
+        document.getElementById('s-sender').textContent = 'dari: ' + sender;
+        document.getElementById('s-msg').textContent = content;
+        const replyEl = document.getElementById('s-reply');
+        const replyText = document.getElementById('s-reply-text');
+        if (reply) { replyEl.style.display = 'block'; replyText.textContent = reply; }
+        else { replyEl.style.display = 'none'; }
+        html2canvas(document.getElementById('story-template'), { width: 1080, height: 1920, scale: 1 }).then(canvas => {
+            const a = document.createElement('a');
+            a.download = 'our-keepsake-story.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        });
+    }
 </script>
 
+@auth
+@include('partials.notif')
+@endauth
 </body>
 </html>

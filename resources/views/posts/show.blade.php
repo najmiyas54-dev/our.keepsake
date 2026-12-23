@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $post->title }} &mdash; Chessy Blog</title>
+    <title>{{ $post->title }} &mdash; Our Keepsake</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,7 +50,7 @@
 <body>
 
 <nav>
-    <div class="logo">Chessy<span>.blog</span></div>
+    <div class="logo">our<span>.keepsake</span></div>
     <ul>
         <li><a href="/">&larr; Kembali</a></li>
         @auth
